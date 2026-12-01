@@ -484,32 +484,24 @@ a:hover { color: var(--ink); }
 
 /* ------------------------------------------------------------------- hero */
 
-/* The gradient is the brand: it is the app icon's own sky-to-amber sweep and it
-   is IDENTICAL in both colour schemes. Do not add a dark-mode variant. All ink
-   on it is literal for the same reason. */
+/* The deep teal header uses light foregrounds in both appearances. */
 .hero {
   position: relative;
   isolation: isolate;
   overflow: hidden;
   text-align: center;
   padding-block: clamp(52px, 9vw, 92px) clamp(44px, 7.5vw, 76px);
-  color: var(--hero-ink);
-  background: linear-gradient(172deg, var(--sky) 0%, #83CDED 40%, #F6C15E 84%, var(--sun) 100%);
+  color: #FFF8E8;
+  background: linear-gradient(155deg, #133F41, #092B30);
   --ring: #07243D;
 }
-/* The sun's bloom. Both layers only ever LIGHTEN the ground, so they can never
-   erode the contrast the literal inks were measured against. */
 .hero::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background:
-    radial-gradient(54% 48% at 50% -4%,
-      rgba(255, 255, 255, .92) 0%, rgba(255, 255, 255, .34) 36%, rgba(255, 255, 255, 0) 70%),
-    radial-gradient(130% 62% at 50% 116%,
-      rgba(255, 224, 158, .55) 0%, rgba(255, 224, 158, 0) 62%);
+  background: repeating-radial-gradient(circle at 95% 110%, transparent 0 49px, #83a69a2b 50px, transparent 51px 82px);
 }
 .hero > * { position: relative; }
 
@@ -526,6 +518,7 @@ a:hover { color: var(--ink); }
 }
 
 .hero h1 {
+  font-family: Georgia, serif;
   font-size: clamp(2.15rem, 8vw, 4.25rem);
   font-weight: 800;
   letter-spacing: -.035em;
@@ -545,7 +538,7 @@ a:hover { color: var(--ink); }
   font-size: .8rem;
   font-weight: 600;
   letter-spacing: .035em;
-  color: var(--hero-ink-soft);
+  color: #D1E7DF;
   text-wrap: balance;
 }
 
@@ -567,6 +560,9 @@ a:hover { color: var(--ink); }
 /* Apple's guidelines forbid editing the badge artwork, so it is SIZED HERE AND
    NOWHERE ELSE. height:auto keeps the supplied 250x83 aspect ratio exactly. */
 .badges .as { width: 150px; height: auto; }
+.badges { align-items: center; }
+.badges .gp { height: 64px; width: auto; }
+.hero a:focus-visible { outline-color: #FFD180; }
 
 /* -------------------------------------------------------------- uv ribbon */
 

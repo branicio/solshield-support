@@ -1,5 +1,8 @@
 # SolShield — Support Site
 
+Version 2.0 adds free daily UV planning, native outing sharing and optional Premium forecasts and timer. The home page links both stores in six languages. The Terms and Privacy Policy dated December 1, 2026 cover the new model. The iOS and Android apps reference the same Terms effective date.
+
+
 Static support and legal site for **SolShield**, the UV monitoring app for iOS and Android.
 
 Plain HTML, no build step. Served by **GitHub Pages** from the `main` branch root
