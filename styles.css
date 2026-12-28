@@ -723,13 +723,11 @@ a:hover { color: var(--ink); }
 
 /* --------------------------------------------------------------- features */
 
-/* Eight feature cards since 2026-10-30, when the ninth ("Exposure history")
-   was removed because the app has no history feature. The column counts are
-   chosen to divide eight — 4 x 2 on a wide screen, 2 x 4 on a tablet, one
-   column on a phone — so no row ever ends on an empty slot, which the old
-   auto-fit 240px tracks (three columns on desktop) would leave as 3/3/2. At
-   981px the four cards are still ~213px wide. If the number of cards
-   changes, revisit these counts. */
+/* Eleven feature cards since SolShield 2.1 (invitations and widgets joined on
+   2026-12-28). The last card, the languages, spans two columns, so eleven
+   cards fill twelve places: 4 x 3 on a wide screen, 2 x 6 on a tablet, one
+   column on a phone, and no row ends on an empty slot. At 981px the cards are
+   still ~213px wide. If the number of cards changes, revisit the span below. */
 .grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -740,6 +738,9 @@ a:hover { color: var(--ink); }
 }
 @media (max-width: 560px) {
   .grid { grid-template-columns: 1fr; }
+}
+@media (min-width: 561px) {
+  .grid > .feature:last-child { grid-column: span 2; }
 }
 
 .feature {

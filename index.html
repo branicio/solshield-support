@@ -74,15 +74,14 @@
       <div data-uv="extreme"><b>11+</b><i>Extreme</i></div>
     </div>
 
-    <!-- 3. features — exactly eight cards. A ninth, "Exposure history", was
-         removed on 2026-10-30: the app has no history feature, so advertising
-         one was false. For the same reason there is no card for a Home
-         Screen extension: the app ships no such target. styles.css lays the
-         grid out 4 x 2 / 2 x 4 / 1 x 8, so a ninth card would need that
-         revisited. Each .ico holds a stroked
-         inline <svg>; `.ico svg` in styles.css now paints fill: none and
-         stroke: currentColor, so no per-icon inline style is needed to keep
-         these line art rather than solid blobs. -->
+    <!-- 3. features: eleven cards. The last one (languages) spans two columns,
+         so the rows stay full on a wide screen and on a tablet; see .grid in
+         styles.css before adding or removing one. There is no "Exposure
+         history" card because the app has no history feature. Invitations and
+         widgets ship with version 2.1. Each .ico holds a stroked inline <svg>;
+         `.ico svg` in styles.css paints fill: none and stroke: currentColor, so
+         no per-icon inline style is needed to keep these line art rather than
+         solid blobs. -->
     <section class="block">
       <div class="wrap">
         <div class="section-head center">
@@ -101,6 +100,18 @@
             <div class="ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="3"/><path d="m8 12 2 2 5-5"/></svg></div>
             <h3>Free outing planner</h3>
             <p>Pick a start time for a walk or workout, check the UV forecast and send your packing list to whoever is coming along.</p>
+          </article>
+
+          <article class="feature" data-rise>
+            <div class="ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.2" y="5.2" width="17.6" height="13.6" rx="2.6"/><path d="m4.4 7.4 7.6 5.8 7.6-5.8"/></svg></div>
+            <h3>Outing invitations</h3>
+            <p>Send your plan as a link. It opens in any browser, with or without the app, and shows the time, the UV forecast and what to bring. Free, from version 2.1.</p>
+          </article>
+
+          <article class="feature" data-rise>
+            <div class="ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.4" y="3.4" width="17.2" height="17.2" rx="4.2"/><path d="M3.6 15.8c3.3 0 4.6-7.4 8.4-7.4s5.1 7.4 8.4 7.4"/></svg></div>
+            <h3>Widgets</h3>
+            <p>The UV forecast for your place on the Home Screen and, on iPhone and iPad, on the Lock Screen. Free, from version 2.1.</p>
           </article>
 
           <article class="feature" data-rise>
@@ -190,7 +201,7 @@
       </div>
     </section>
 
-    <!-- 7. FAQ — six items. 1 and 2 link to terms.html, 3 links to privacy.html. -->
+    <!-- 7. FAQ: eight items. 1 and 2 link to terms.html, 3 and 5 to privacy.html. -->
     <section class="block">
       <div class="wrap narrow">
         <div class="section-head center">
@@ -201,12 +212,22 @@
 
           <details>
             <summary>What does SolShield cost?</summary>
-            <p>From version 2.0, the current UV index, today’s protection windows, the outing planner and Learn are free. An optional SolShield Premium subscription unlocks the seven-day forecast, comparisons of outing times and the sun exposure timer. Earlier versions require a subscription or trial to use the app. In the U.S. App Store, Premium is <strong>$9.99 per year</strong> or <strong>$0.99 per month</strong>. Eligible new subscribers can try either plan for seven days. Google Play shows local prices and offers eligible new subscribers seven days on the annual plan. Trials renew at the displayed price unless cancelled. <a href="terms.html">Subscription terms</a>.</p>
+            <p>From version 2.0, the current UV index, today’s protection windows, the outing planner and Learn are free. An optional SolShield Premium subscription unlocks the seven-day forecast, comparisons of outing times and the sun exposure timer. Earlier versions require a subscription or trial to use the app. From version 2.1, invitations, widgets and saved places are also free, and Premium adds planning for the next six days and lower-UV start times for your outing. In the U.S. App Store, Premium is <strong>$9.99 per year</strong> or <strong>$4.99 per month</strong>. Eligible new subscribers can try either plan for seven days. Google Play shows local prices and offers eligible new subscribers seven days on the annual plan. Trials renew at the displayed price unless cancelled. <a href="terms.html">Subscription terms</a>.</p>
           </details>
 
           <details>
             <summary>How do I cancel my subscription?</summary>
             <p>Manage or cancel Premium in the subscriptions section of the store where you subscribed. <a href="terms.html">Terms of Use</a>.</p>
+          </details>
+
+          <details>
+            <summary>How do outing invitations work?</summary>
+            <p>From version 2.1, you can send your outing as a link in any chat. The link opens a page with the activity, the time, the place if you include it, the forecast peak and what the group still needs. Your friends need neither the app nor an account: from that page they can add the outing to their calendar or reply with what they’ll bring. The invitation is a copy, so if the plan changes, send a new one. The plan is inside the link, and anyone who has the link can read it. <a href="privacy.html">Privacy Policy</a>.</p>
+          </details>
+
+          <details>
+            <summary>Does SolShield have widgets?</summary>
+            <p>Yes, from version 2.1, and they are free. On iPhone and iPad there are small and medium widgets for the Home Screen and three for the Lock Screen. On Android there is one Home Screen widget that you can resize. They show the UV forecast that SolShield last loaded, hour by hour, and name the hour of that forecast. If the forecast is more than 12 hours old, the widget asks you to open SolShield to load a new one.</p>
           </details>
 
           <details>
@@ -325,6 +346,18 @@
           </article>
 
           <article class="feature" data-rise>
+            <div class="ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.2" y="5.2" width="17.6" height="13.6" rx="2.6"/><path d="m4.4 7.4 7.6 5.8 7.6-5.8"/></svg></div>
+            <h3>Convites para saídas</h3>
+            <p>Envie seu plano como um link. Ele abre em qualquer navegador, com ou sem o aplicativo, e mostra o horário, a previsão de UV e o que levar. Grátis, a partir da versão 2.1.</p>
+          </article>
+
+          <article class="feature" data-rise>
+            <div class="ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.4" y="3.4" width="17.2" height="17.2" rx="4.2"/><path d="M3.6 15.8c3.3 0 4.6-7.4 8.4-7.4s5.1 7.4 8.4 7.4"/></svg></div>
+            <h3>Widgets</h3>
+            <p>A previsão de UV do seu lugar na Tela de Início e, no iPhone e no iPad, também na Tela Bloqueada. Grátis, a partir da versão 2.1.</p>
+          </article>
+
+          <article class="feature" data-rise>
             <div class="ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5.2 20.4a6.8 6.8 0 0 1 13.6 0"/></svg></div>
             <h3>Tempo estimado até a queimadura</h3>
             <p>Uma estimativa dos minutos até a queimadura na pele desprotegida, para o seu tipo de pele Fitzpatrick, do I ao VI.</p>
@@ -418,12 +451,22 @@
 
           <details>
             <summary>Quanto custa o SolShield?</summary>
-            <p>A partir da versão 2.0, o índice UV atual, os horários de proteção solar de hoje, o planejamento de saídas e a seção Aprender são gratuitos. A assinatura opcional do SolShield Premium libera a previsão de sete dias, a comparação de horários para sair e o timer de exposição ao sol. Nas versões anteriores, é preciso ter uma assinatura ou um teste ativo para usar o aplicativo. Na App Store dos EUA, o Premium custa <strong>$9.99 por ano</strong> ou <strong>$0.99 por mês</strong>. Novos assinantes elegíveis podem testar qualquer plano por sete dias. O Google Play mostra os preços locais e oferece sete dias de teste no plano anual para novos assinantes elegíveis. Se não for cancelado, o teste se converte em assinatura pelo preço exibido. <a href="terms.html">Condições da assinatura</a>.</p>
+            <p>A partir da versão 2.0, o índice UV atual, os horários de proteção solar de hoje, o planejamento de saídas e a seção Aprender são gratuitos. A assinatura opcional do SolShield Premium libera a previsão de sete dias, a comparação de horários para sair e o timer de exposição ao sol. Nas versões anteriores, é preciso ter uma assinatura ou um teste ativo para usar o aplicativo. A partir da versão 2.1, os convites, os widgets e os locais salvos também são gratuitos, e o Premium inclui ainda o planejamento dos próximos seis dias e horários com UV menor para a sua saída. Na App Store dos EUA, o Premium custa <strong>$9.99 por ano</strong> ou <strong>$4.99 por mês</strong>. Novos assinantes elegíveis podem testar qualquer plano por sete dias. O Google Play mostra os preços locais e oferece sete dias de teste no plano anual para novos assinantes elegíveis. Se não for cancelado, o teste se converte em assinatura pelo preço exibido. <a href="terms.html">Condições da assinatura</a>.</p>
           </details>
 
           <details>
             <summary>Como cancelo minha assinatura?</summary>
             <p>Gerencie ou cancele o Premium na seção de assinaturas da loja em que assinou. <a href="terms.html">Termos de Uso</a>.</p>
+          </details>
+
+          <details>
+            <summary>Como funcionam os convites para saídas?</summary>
+            <p>A partir da versão 2.1, você pode enviar sua saída como um link em qualquer conversa. O link abre uma página com a atividade, o horário, o lugar (se você o incluir), o pico previsto e o que ainda falta para o grupo. Seus amigos não precisam do aplicativo nem de uma conta: nessa página, eles podem adicionar a saída ao calendário ou responder com o que vão levar. O convite é uma cópia; se o plano mudar, envie outro. O plano está dentro do link, e qualquer pessoa que tenha o link pode lê-lo. <a href="privacy.html">Política de Privacidade</a>.</p>
+          </details>
+
+          <details>
+            <summary>O SolShield tem widgets?</summary>
+            <p>Sim, a partir da versão 2.1, e eles são gratuitos. No iPhone e no iPad, há widgets pequenos e médios para a Tela de Início e três para a Tela Bloqueada. No Android, há um widget redimensionável para a tela inicial. Eles mostram, hora a hora, a última previsão de UV carregada pelo SolShield e indicam a hora dessa previsão. Se a previsão tiver mais de 12 horas, o widget pede que você abra o SolShield para carregar uma nova.</p>
           </details>
 
           <details>
@@ -528,6 +571,18 @@
           </article>
 
           <article class="feature" data-rise>
+            <div class="ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.2" y="5.2" width="17.6" height="13.6" rx="2.6"/><path d="m4.4 7.4 7.6 5.8 7.6-5.8"/></svg></div>
+            <h3>Invitaciones a salidas</h3>
+            <p>Envíe su plan como un enlace. Se abre en cualquier navegador, con o sin la aplicación, y muestra la hora, el pronóstico UV y qué llevar. Gratis, a partir de la versión 2.1.</p>
+          </article>
+
+          <article class="feature" data-rise>
+            <div class="ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.4" y="3.4" width="17.2" height="17.2" rx="4.2"/><path d="M3.6 15.8c3.3 0 4.6-7.4 8.4-7.4s5.1 7.4 8.4 7.4"/></svg></div>
+            <h3>Widgets</h3>
+            <p>El pronóstico UV de su lugar en la pantalla de inicio y, en iPhone y iPad, también en la pantalla bloqueada. Gratis, a partir de la versión 2.1.</p>
+          </article>
+
+          <article class="feature" data-rise>
             <div class="ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5.2 20.4a6.8 6.8 0 0 1 13.6 0"/></svg></div>
             <h3>Tiempo estimado de quemadura</h3>
             <p>Una estimación de los minutos hasta la quemadura con la piel sin protección, para su tipo de piel Fitzpatrick, del I al VI.</p>
@@ -621,12 +676,22 @@
 
           <details>
             <summary>¿Cuánto cuesta SolShield?</summary>
-            <p>A partir de la versión 2.0, el índice UV actual, las horas de protección solar de hoy, el plan de salida y la sección de información sobre los rayos UV son gratuitos. La suscripción opcional a SolShield Premium incluye el pronóstico de siete días, la comparación de horarios de salida y el temporizador de exposición al sol. Las versiones anteriores requieren una suscripción o una prueba activa para usar la aplicación. En la App Store de EE. UU., Premium cuesta <strong>$9.99 al año</strong> o <strong>$0.99 al mes</strong>. Los nuevos suscriptores que cumplan los requisitos pueden probar ambos planes durante siete días. Google Play muestra los precios locales y ofrece siete días de prueba en el plan anual a quienes cumplan los requisitos. Si no cancela la prueba, se renovará al precio indicado. <a href="terms.html">Condiciones de suscripción</a>.</p>
+            <p>A partir de la versión 2.0, el índice UV actual, las horas de protección solar de hoy, el plan de salida y la sección de información sobre los rayos UV son gratuitos. La suscripción opcional a SolShield Premium incluye el pronóstico de siete días, la comparación de horarios de salida y el temporizador de exposición al sol. Las versiones anteriores requieren una suscripción o una prueba activa para usar la aplicación. A partir de la versión 2.1, las invitaciones, los widgets y los lugares guardados también son gratuitos, y Premium añade la planificación de los próximos seis días y horarios con menos UV para su salida. En la App Store de EE. UU., Premium cuesta <strong>$9.99 al año</strong> o <strong>$4.99 al mes</strong>. Los nuevos suscriptores que cumplan los requisitos pueden probar ambos planes durante siete días. Google Play muestra los precios locales y ofrece siete días de prueba en el plan anual a quienes cumplan los requisitos. Si no cancela la prueba, se renovará al precio indicado. <a href="terms.html">Condiciones de suscripción</a>.</p>
           </details>
 
           <details>
             <summary>¿Cómo cancelo mi suscripción?</summary>
             <p>Administre o cancele Premium en la sección de suscripciones de la tienda donde se suscribió. <a href="terms.html">Términos de Uso</a>.</p>
+          </details>
+
+          <details>
+            <summary>¿Cómo funcionan las invitaciones a salidas?</summary>
+            <p>A partir de la versión 2.1, puede enviar su salida como un enlace en cualquier chat. El enlace abre una página con la actividad, la hora, el lugar (si usted lo incluye), el máximo previsto y lo que todavía falta para el grupo. Sus amigos no necesitan la aplicación ni una cuenta: desde esa página pueden añadir la salida a su calendario o responder con lo que llevarán. La invitación es una copia; si el plan cambia, envíe otra. El plan está dentro del enlace, y cualquier persona que tenga el enlace puede leerlo. <a href="privacy.html">Política de Privacidad</a>.</p>
+          </details>
+
+          <details>
+            <summary>¿Tiene widgets SolShield?</summary>
+            <p>Sí, a partir de la versión 2.1, y son gratuitos. En iPhone y iPad hay widgets pequeños y medianos para la pantalla de inicio y tres para la pantalla bloqueada. En Android hay un widget para la pantalla de inicio cuyo tamaño puede cambiar. Muestran, hora a hora, el último pronóstico UV que ha cargado SolShield e indican la hora de ese pronóstico. Si el pronóstico tiene más de 12 horas, el widget le pide que abra SolShield para cargar uno nuevo.</p>
           </details>
 
           <details>
@@ -731,6 +796,18 @@
           </article>
 
           <article class="feature" data-rise>
+            <div class="ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.2" y="5.2" width="17.6" height="13.6" rx="2.6"/><path d="m4.4 7.4 7.6 5.8 7.6-5.8"/></svg></div>
+            <h3>Invitations à vos sorties</h3>
+            <p>Envoyez votre programme sous forme de lien. Il s’ouvre dans n’importe quel navigateur, avec ou sans l’app, et indique l’heure, les prévisions UV et ce qu’il faut apporter. Gratuit, à partir de la version 2.1.</p>
+          </article>
+
+          <article class="feature" data-rise>
+            <div class="ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.4" y="3.4" width="17.2" height="17.2" rx="4.2"/><path d="M3.6 15.8c3.3 0 4.6-7.4 8.4-7.4s5.1 7.4 8.4 7.4"/></svg></div>
+            <h3>Widgets</h3>
+            <p>Les prévisions UV de votre lieu sur l’écran d’accueil et, sur iPhone et iPad, sur l’écran verrouillé. Gratuit, à partir de la version 2.1.</p>
+          </article>
+
+          <article class="feature" data-rise>
             <div class="ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5.2 20.4a6.8 6.8 0 0 1 13.6 0"/></svg></div>
             <h3>Temps estimé avant coup de soleil</h3>
             <p>Une estimation du nombre de minutes avant un coup de soleil sur une peau non protégée, selon votre phototype de Fitzpatrick, de I à VI.</p>
@@ -824,12 +901,22 @@
 
           <details>
             <summary>Combien coûte SolShield&nbsp;?</summary>
-            <p>À partir de la version 2.0, l’indice UV actuel, les heures de protection solaire du jour, la préparation des sorties et les informations sur les UV sont gratuits. L’abonnement facultatif à SolShield Premium donne accès aux prévisions sur sept jours, à la comparaison des horaires de sortie et au minuteur d’exposition au soleil. Dans les versions précédentes, un abonnement ou un essai en cours est nécessaire pour utiliser l’app. Dans l’App Store américain, Premium coûte <strong>$9.99 par an</strong> ou <strong>$0.99 par mois</strong>. Les nouveaux abonnés éligibles peuvent essayer chaque formule pendant sept jours. Google Play affiche les tarifs locaux et propose sept jours d’essai avec la formule annuelle aux nouveaux abonnés éligibles. Sauf résiliation, l’essai devient un abonnement au prix indiqué. <a href="terms.html">Conditions de l’abonnement</a>.</p>
+            <p>À partir de la version 2.0, l’indice UV actuel, les heures de protection solaire du jour, la préparation des sorties et les informations sur les UV sont gratuits. L’abonnement facultatif à SolShield Premium donne accès aux prévisions sur sept jours, à la comparaison des horaires de sortie et au minuteur d’exposition au soleil. Dans les versions précédentes, un abonnement ou un essai en cours est nécessaire pour utiliser l’app. À partir de la version 2.1, les invitations, les widgets et les lieux enregistrés sont également gratuits, et Premium ajoute la préparation des sorties pour les six jours suivants ainsi que des départs avec moins d’UV. Dans l’App Store américain, Premium coûte <strong>$9.99 par an</strong> ou <strong>$4.99 par mois</strong>. Les nouveaux abonnés éligibles peuvent essayer chaque formule pendant sept jours. Google Play affiche les tarifs locaux et propose sept jours d’essai avec la formule annuelle aux nouveaux abonnés éligibles. Sauf résiliation, l’essai devient un abonnement au prix indiqué. <a href="terms.html">Conditions de l’abonnement</a>.</p>
           </details>
 
           <details>
             <summary>Comment annuler mon abonnement&nbsp;?</summary>
             <p>Gérez ou résiliez Premium dans la rubrique des abonnements de la boutique où vous avez souscrit. <a href="terms.html">Conditions d’utilisation</a>.</p>
+          </details>
+
+          <details>
+            <summary>Comment fonctionnent les invitations&nbsp;?</summary>
+            <p>À partir de la version 2.1, vous pouvez envoyer votre sortie sous forme de lien dans n’importe quelle conversation. Le lien ouvre une page avec l’activité, l’heure, le lieu (si vous l’indiquez), le pic prévu et ce qu’il manque encore au groupe. Vos proches n’ont besoin ni de l’app ni d’un compte&nbsp;: sur cette page, ils peuvent ajouter la sortie à leur calendrier ou répondre en disant ce qu’ils apportent. L’invitation est une copie&nbsp;; si le programme change, envoyez-en une nouvelle. Le programme est contenu dans le lien, et toute personne qui possède le lien peut le lire. <a href="privacy.html">Politique de confidentialité</a>.</p>
+          </details>
+
+          <details>
+            <summary>SolShield propose-t-il des widgets&nbsp;?</summary>
+            <p>Oui, à partir de la version 2.1, et ils sont gratuits. Sur iPhone et iPad, il existe des widgets de petite et de moyenne taille pour l’écran d’accueil et trois widgets pour l’écran verrouillé. Sur Android, un widget redimensionnable est disponible pour l’écran d’accueil. Ils affichent, heure par heure, les dernières prévisions UV chargées par SolShield et indiquent l’heure de ces prévisions. Si les prévisions datent de plus de 12&nbsp;heures, le widget vous invite à ouvrir SolShield pour en charger de nouvelles.</p>
           </details>
 
           <details>
@@ -934,6 +1021,18 @@
           </article>
 
           <article class="feature" data-rise>
+            <div class="ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.2" y="5.2" width="17.6" height="13.6" rx="2.6"/><path d="m4.4 7.4 7.6 5.8 7.6-5.8"/></svg></div>
+            <h3>Inviti alle uscite</h3>
+            <p>Invia il tuo programma come link. Si apre in qualsiasi browser, con o senza l’app, e mostra l’orario, le previsioni UV e cosa portare. Gratis, dalla versione 2.1.</p>
+          </article>
+
+          <article class="feature" data-rise>
+            <div class="ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.4" y="3.4" width="17.2" height="17.2" rx="4.2"/><path d="M3.6 15.8c3.3 0 4.6-7.4 8.4-7.4s5.1 7.4 8.4 7.4"/></svg></div>
+            <h3>Widget</h3>
+            <p>Le previsioni UV del tuo luogo nella schermata Home e, su iPhone e iPad, anche nella schermata di blocco. Gratis, dalla versione 2.1.</p>
+          </article>
+
+          <article class="feature" data-rise>
             <div class="ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5.2 20.4a6.8 6.8 0 0 1 13.6 0"/></svg></div>
             <h3>Tempo di scottatura stimato</h3>
             <p>Una stima dei minuti che mancano alla scottatura sulla pelle non protetta, in base al tuo fototipo di Fitzpatrick, dal I al VI.</p>
@@ -1027,12 +1126,22 @@
 
           <details>
             <summary>Quanto costa SolShield?</summary>
-            <p>Dalla versione 2.0, l’indice UV attuale, gli orari di protezione solare di oggi, il piano per le uscite e la sezione dedicata ai raggi UV sono gratuiti. L’abbonamento facoltativo a SolShield Premium include le previsioni a sette giorni, il confronto degli orari di uscita e il timer di esposizione al sole. Per usare le versioni precedenti occorre un abbonamento o una prova attiva. Nell’App Store statunitense Premium costa <strong>$9.99 all’anno</strong> o <strong>$0.99 al mese</strong>. I nuovi abbonati idonei possono provare entrambi i piani per sette giorni. Google Play mostra i prezzi locali e offre ai nuovi abbonati idonei sette giorni di prova con il piano annuale. Se non annulli la prova, si rinnova al prezzo indicato. <a href="terms.html">Condizioni dell’abbonamento</a>.</p>
+            <p>Dalla versione 2.0, l’indice UV attuale, gli orari di protezione solare di oggi, il piano per le uscite e la sezione dedicata ai raggi UV sono gratuiti. L’abbonamento facoltativo a SolShield Premium include le previsioni a sette giorni, il confronto degli orari di uscita e il timer di esposizione al sole. Per usare le versioni precedenti occorre un abbonamento o una prova attiva. Dalla versione 2.1 sono gratuiti anche gli inviti, i widget e i luoghi salvati, e Premium aggiunge la pianificazione dei sei giorni successivi e orari con meno UV per la tua uscita. Nell’App Store statunitense Premium costa <strong>$9.99 all’anno</strong> o <strong>$4.99 al mese</strong>. I nuovi abbonati idonei possono provare entrambi i piani per sette giorni. Google Play mostra i prezzi locali e offre ai nuovi abbonati idonei sette giorni di prova con il piano annuale. Se non annulli la prova, si rinnova al prezzo indicato. <a href="terms.html">Condizioni dell’abbonamento</a>.</p>
           </details>
 
           <details>
             <summary>Come annullo il mio abbonamento?</summary>
             <p>Gestisci o disdici Premium nella sezione abbonamenti dello store in cui hai sottoscritto il piano. <a href="terms.html">Condizioni d’uso</a>.</p>
+          </details>
+
+          <details>
+            <summary>Come funzionano gli inviti alle uscite?</summary>
+            <p>Dalla versione 2.1 puoi inviare la tua uscita come link in qualsiasi chat. Il link apre una pagina con l’attività, l’orario, il luogo (se lo includi), il picco previsto e ciò che manca ancora al gruppo. I tuoi amici non hanno bisogno dell’app né di un account: da quella pagina possono aggiungere l’uscita al calendario o rispondere con ciò che porteranno. L’invito è una copia: se il programma cambia, inviane uno nuovo. Il programma è contenuto nel link, e chiunque abbia il link può leggerlo. <a href="privacy.html">Informativa sulla privacy</a>.</p>
+          </details>
+
+          <details>
+            <summary>SolShield ha dei widget?</summary>
+            <p>Sì, dalla versione 2.1, e sono gratuiti. Su iPhone e iPad ci sono widget piccoli e medi per la schermata Home e tre per la schermata di blocco. Su Android c’è un widget ridimensionabile per la schermata Home. Mostrano, ora per ora, le ultime previsioni UV caricate da SolShield e indicano l’ora di quelle previsioni. Se le previsioni hanno più di 12&nbsp;ore, il widget ti chiede di aprire SolShield per caricarne di nuove.</p>
           </details>
 
           <details>
@@ -1137,6 +1246,18 @@
           </article>
 
           <article class="feature" data-rise>
+            <div class="ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.2" y="5.2" width="17.6" height="13.6" rx="2.6"/><path d="m4.4 7.4 7.6 5.8 7.6-5.8"/></svg></div>
+            <h3>Einladungen zu Ausflügen</h3>
+            <p>Verschicke deinen Plan als Link. Er öffnet sich in jedem Browser, mit oder ohne App, und zeigt die Zeit, die UV-Vorhersage und was mitzubringen ist. Kostenlos, ab Version 2.1.</p>
+          </article>
+
+          <article class="feature" data-rise>
+            <div class="ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.4" y="3.4" width="17.2" height="17.2" rx="4.2"/><path d="M3.6 15.8c3.3 0 4.6-7.4 8.4-7.4s5.1 7.4 8.4 7.4"/></svg></div>
+            <h3>Widgets</h3>
+            <p>Die UV-Vorhersage für deinen Ort auf dem Home-Bildschirm und, auf iPhone und iPad, auch auf dem Sperrbildschirm. Kostenlos, ab Version 2.1.</p>
+          </article>
+
+          <article class="feature" data-rise>
             <div class="ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5.2 20.4a6.8 6.8 0 0 1 13.6 0"/></svg></div>
             <h3>Geschätzte Zeit bis Sonnenbrand</h3>
             <p>Eine Schätzung der Minuten bis zum Sonnenbrand auf ungeschützter Haut, für deinen Hauttyp nach Fitzpatrick, von I bis VI.</p>
@@ -1230,12 +1351,22 @@
 
           <details>
             <summary>Was kostet SolShield?</summary>
-            <p>Ab Version 2.0 sind der aktuelle UV-Index, die heutigen Sonnenschutzzeiten, der Ausflugsplaner und der Wissensbereich kostenlos. Das optionale Abo SolShield Premium schaltet die Sieben-Tage-Vorhersage, den Vergleich von Startzeiten und den Sonnen-Timer frei. Ältere Versionen erfordern ein aktives Abo oder eine laufende Testphase. Im US-amerikanischen App Store kostet Premium <strong>$9.99 pro Jahr</strong> oder <strong>$0.99 pro Monat</strong>. Berechtigte Neukunden können beide Abos sieben Tage testen. Google Play zeigt die örtlichen Preise an und bietet berechtigten Neukunden sieben Tage zum Testen des Jahresabos. Ohne Kündigung geht die Testphase in ein Abo zum angezeigten Preis über. <a href="terms.html">Abobedingungen</a>.</p>
+            <p>Ab Version 2.0 sind der aktuelle UV-Index, die heutigen Sonnenschutzzeiten, der Ausflugsplaner und der Wissensbereich kostenlos. Das optionale Abo SolShield Premium schaltet die Sieben-Tage-Vorhersage, den Vergleich von Startzeiten und den Sonnen-Timer frei. Ältere Versionen erfordern ein aktives Abo oder eine laufende Testphase. Ab Version 2.1 sind auch Einladungen, Widgets und gespeicherte Orte kostenlos, und Premium bietet zusätzlich die Planung für die nächsten sechs Tage und Startzeiten mit weniger UV für deinen Ausflug. Im US-amerikanischen App Store kostet Premium <strong>$9.99 pro Jahr</strong> oder <strong>$4.99 pro Monat</strong>. Berechtigte Neukunden können beide Abos sieben Tage testen. Google Play zeigt die örtlichen Preise an und bietet berechtigten Neukunden sieben Tage zum Testen des Jahresabos. Ohne Kündigung geht die Testphase in ein Abo zum angezeigten Preis über. <a href="terms.html">Abobedingungen</a>.</p>
           </details>
 
           <details>
             <summary>Wie kündige ich mein Abo?</summary>
             <p>Dein Premium-Abo kannst du in den Abo-Einstellungen des Stores verwalten oder kündigen, in dem du es abgeschlossen hast. <a href="terms.html">Nutzungsbedingungen</a>.</p>
+          </details>
+
+          <details>
+            <summary>Wie funktionieren die Einladungen zu Ausflügen?</summary>
+            <p>Ab Version 2.1 kannst du deinen Ausflug als Link in jedem Chat verschicken. Der Link öffnet eine Seite mit Aktivität, Zeit, Ort (wenn du ihn angibst), erwartetem Höchstwert und dem, was der Gruppe noch fehlt. Deine Freunde brauchen weder die App noch ein Konto: Auf der Seite können sie den Ausflug in ihren Kalender übernehmen oder antworten, was sie mitbringen. Die Einladung ist eine Kopie. Wenn sich der Plan ändert, verschicke eine neue. Der Plan steckt im Link, und wer den Link hat, kann ihn lesen. <a href="privacy.html">Datenschutzerklärung</a>.</p>
+          </details>
+
+          <details>
+            <summary>Hat SolShield Widgets?</summary>
+            <p>Ja, ab Version 2.1, und sie sind kostenlos. Auf iPhone und iPad gibt es kleine und mittlere Widgets für den Home-Bildschirm und drei für den Sperrbildschirm. Auf Android gibt es ein Widget für den Startbildschirm, dessen Größe du ändern kannst. Sie zeigen Stunde für Stunde die UV-Vorhersage, die SolShield zuletzt geladen hat, und nennen die Uhrzeit dieser Vorhersage. Ist die Vorhersage älter als 12&nbsp;Stunden, bittet dich das Widget, SolShield zu öffnen und eine neue zu laden.</p>
           </details>
 
           <details>
