@@ -3,9 +3,9 @@
 var SolShieldOutingWords = {
  "inviteTitle": {
   "en": "You’re invited",
-  "pt": "Você foi convidado",
+  "pt": "Você recebeu um convite",
   "es": "Tiene una invitación",
-  "fr": "Vous êtes invité",
+  "fr": "Vous avez reçu une invitation",
   "it": "Hai ricevuto un invito",
   "de": "Du bist eingeladen"
  },
@@ -13,32 +13,32 @@ var SolShieldOutingWords = {
   "en": "The organizer is bringing",
   "pt": "Quem convidou vai levar",
   "es": "Quien organiza llevará",
-  "fr": "L’organisateur apporte",
+  "fr": "La personne qui invite apporte",
   "it": "Chi organizza porta",
-  "de": "Wird schon mitgebracht"
+  "de": "Das bringt mit, wer dich einlädt"
  },
  "inviteNeeded": {
   "en": "Still needed",
   "pt": "Ainda falta",
   "es": "Todavía falta",
   "fr": "Encore à apporter",
-  "it": "Manca ancora",
+  "it": "Ancora da portare",
   "de": "Noch gesucht"
  },
  "inviteOwn": {
   "en": "Bring your own",
-  "pt": "Leve o seu",
+  "pt": "Cada pessoa leva",
   "es": "Traiga lo suyo",
   "fr": "À prendre pour vous",
-  "it": "Porta per te",
-  "de": "Für dich selbst"
+  "it": "Ognuno porta",
+  "de": "Bitte selbst mitbringen"
  },
  "inviteReply": {
   "en": "I’ll bring it",
   "pt": "Eu levo",
   "es": "Yo lo llevo",
   "fr": "Je l’apporte",
-  "it": "Lo porto io",
+  "it": "Ci penso io",
   "de": "Bringe ich mit"
  },
  "inviteReplyHint": {
@@ -124,16 +124,16 @@ var SolShieldOutingWords = {
  "pageGet": {
   "en": "Plan your own outing with SolShield. It’s free for today.",
   "pt": "Planeje sua própria saída com o SolShield. Para hoje, é grátis.",
-  "es": "Planifique su propia salida con SolShield. Para hoy, es gratis.",
-  "fr": "Préparez votre propre sortie avec SolShield. C’est gratuit pour aujourd’hui.",
-  "it": "Pianifica la tua uscita con SolShield. Per oggi è gratis.",
-  "de": "Plane deinen eigenen Ausflug mit SolShield. Für heute ist es kostenlos."
+  "es": "Planifique su propia salida con SolShield. Planificar una salida para hoy es gratis.",
+  "fr": "Préparez votre propre sortie avec SolShield. Pour le jour même, c’est gratuit.",
+  "it": "Pianifica la tua uscita con SolShield. Per il giorno stesso è gratis.",
+  "de": "Plane deinen eigenen Ausflug mit SolShield. Ausflüge für heute planst du kostenlos."
  },
  "pageYourTime": {
   "en": "%@ where you are",
   "pt": "%@ no seu horário",
-  "es": "%@ en su hora local",
-  "fr": "%@ à votre heure",
+  "es": "%@ en su zona horaria",
+  "fr": "%@ dans votre fuseau horaire",
   "it": "%@ nel tuo fuso orario",
   "de": "%@ bei dir"
  },
@@ -155,11 +155,11 @@ var SolShieldOutingWords = {
  },
  "pageEstimate": {
   "en": "Forecasts can be wrong. Use sun protection when the UV index reaches 3.",
-  "pt": "Previsões podem errar. Use proteção solar quando o índice UV chegar a 3.",
+  "pt": "As previsões podem estar incorretas. Use proteção solar quando o índice UV chegar a 3.",
   "es": "Los pronósticos pueden fallar. Utilice protección solar cuando el índice UV alcance 3.",
-  "fr": "Les prévisions peuvent se tromper. Protégez-vous du soleil dès que l’indice UV atteint 3.",
+  "fr": "Les prévisions peuvent être erronées. Protégez-vous du soleil dès que l’indice UV atteint 3.",
   "it": "Le previsioni possono sbagliare. Proteggiti dal sole quando l’indice UV raggiunge 3.",
-  "de": "Vorhersagen können falsch sein. Schütze dich vor der Sonne, sobald der UV-Index 3 erreicht."
+  "de": "Vorhersagen können falsch sein. Verwende Sonnenschutz, sobald der UV-Index 3 erreicht."
  },
  "pageSource": {
   "en": "Forecast: %@",
