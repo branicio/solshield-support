@@ -2,6 +2,8 @@
 
 Version 2.0 adds free daily UV planning, native outing sharing and optional Premium forecasts and timer. The home page links both stores in six languages. The Terms and Privacy Policy dated December 1, 2026 cover the new model. The iOS and Android apps reference the same Terms effective date.
 
+Version 2.1 (December 28, 2026) adds outing invitations: the apps send a link to `outing/`, a static page that shows the plan the link carries. See "Outing invitations" below. The monthly price for new subscribers changes with the same release; see "Where prices appear".
+
 
 Static support and legal site for **SolShield**, the UV monitoring app for iOS and Android.
 
@@ -23,6 +25,10 @@ All five of these return `200` today and must keep returning `200`:
 | https://branicio.github.io/solshield-support/privacy.html | `privacy.html` |
 | https://branicio.github.io/solshield-support/terms | `terms.html` |
 | https://branicio.github.io/solshield-support/terms.html | `terms.html` |
+
+Since 2.1 a sixth address is frozen too: `https://branicio.github.io/solshield-support/outing/`
+(`outing/index.html`). Every invitation already sent in a chat points at it, with the plan
+after the `#`.
 
 GitHub Pages resolves the extensionless forms (`/privacy`, `/terms`) to the
 matching `.html` file automatically — there is no redirect rule, no `.htaccess`,
@@ -47,12 +53,13 @@ reason, without first confirming a coordinated App Store Connect update.**
 | `privacy.html` | Privacy Policy, same six-language structure |
 | `terms.html` | Terms of Use, same six-language structure, including the subscription pricing section |
 | `impressum.html` | Impressum / legal notice (added 2026-11-03), same six-language structure, linked from every footer — see "EU legal pages" below |
-| `styles.css` | The one stylesheet for all four pages: Solar Noon design tokens (colour, type, spacing), nav/hero/card/footer components, the `[data-lang]` show/hide rules and their no-JS fallback, and the `[data-rise]` load-in animation (disabled under `prefers-reduced-motion`) |
+| `styles.css` | The one stylesheet for the four main pages (`outing/` has its own): Solar Noon design tokens (colour, type, spacing), nav/hero/card/footer components, the `[data-lang]` show/hide rules and their no-JS fallback, and the `[data-rise]` load-in animation (disabled under `prefers-reduced-motion`) |
 | `site.js` | Language-tab controller — see "Languages and anchors" below. No other behaviour lives here |
 | `fonts/Inter-latin.woff2` | Self-hosted variable Inter, latin subset — see "Self-hosted font" below |
 | `fonts/OFL.txt` | The SIL Open Font License covering Inter — required attribution, must ship alongside the font |
 | `badges/app-store-{en-us,pt-br,es-es,fr-fr,it-it,de-de}.svg` | Vendored App Store badge artwork, one per language — see "Vendored store badges" below |
 | `app-icon.png` | Shared app-icon asset used as the favicon and the nav/footer brand mark on every page |
+| `outing/` | The invitation page (2.1): `index.html`, `outing.css`, `outing.js`, the pure module `invitation.js`, the generated `words.js`, `og.png` (chat preview) and `icon.png`. See "Outing invitations" below |
 | `README.md` | This file |
 | `.gitignore` | Ignores `.DS_Store` |
 
@@ -305,13 +312,22 @@ exactly these twelve places (two per language):
 | `index.html` | en / pt / es / fr / it / de | FAQ item 1 — "What does SolShield cost?" |
 | `terms.html` | en / pt / es / fr / it / de | Subscription section — "Plans and prices" ("Formules et prix" / "Piani e prezzi" / "Abos und Preise") |
 
-Current values, **verified against the App Store Connect API on
-2026-07-28 and re-verified unchanged on 2026-10-30 and 2026-11-03** (USA territory;
-annual `6757970517` at $9.99 since 2026-05-09, monthly `6758952296` at
-$0.99, each with a one-week `FREE_TRIAL` introductory offer):
-**$9.99/year**, **$0.99/month**, both with a **7-day free trial**. Every one
+Current values, **for new subscribers from the 2.1 release on December 28, 2026; earlier
+subscribers keep their price** (USA territory):
+
+| Plan | ASC subscription | Price | Before 2.1 |
+|---|---|---|---|
+| Annual | `6757970517` | **$9.99/year** | $9.99 since 2026-05-09 |
+| Monthly | `6758952296` | **$4.99/month** | $0.99 |
+
+Both have a one-week `FREE_TRIAL` introductory offer. The new monthly price comes from the 2.1
+design in the iOS repo (`docs/superpowers/specs/2026-12-28-solshield-2.1-design.md`); the last reading
+through the App Store Connect API recorded here is of 2026-11-03, before the change. $9.99 a year is
+83 % less than twelve months at $4.99 ($59.88). The site states no saving, so none has to be kept in step.
+
+The values on the pages are **$9.99/year** and **$4.99/month**, both with a **7-day free trial**. Every one
 of the twelve locations above must state exactly these numbers, in USD, in
-every language — written `$9.99` / `$0.99` with a decimal point in all six
+every language — written `$9.99` / `$4.99` with a decimal point in all six
 (German too: never "9,99 $"), exactly as the Portuguese and Spanish sections
 always have, so a grep for the amount finds every copy.
 
@@ -325,7 +341,8 @@ de-DE subscription localizations in ASC whenever those change. The German
 copies, added 2026-11-03, repeat the amounts above unchanged.
 
 **Android prices are not quoted anywhere on the site** (since the 1.4.0 Terms, 2026-11-09): Google
-Play shows them before purchase, and they differ from the App Store's (read 2026-11-09: annual $4.99
+Play shows them before purchase. The 2.1 design sets the same U.S. amounts there for new subscribers
+($4.99 a month, $9.99 a year); before it they differed from the App Store's (read 2026-11-09: annual $4.99
 with a 7-day trial, monthly $0.99 with no trial). The Terms say so in words; only the iPhone/iPad prices
 above are quoted.
 
@@ -336,6 +353,35 @@ them was right — the live Terms of Use said **$2.99**, the App Store
 description said **$4.99**, and the real, ASC-configured price was **$9.99**.
 Three sources, three numbers, none correct. The only source of truth is the
 ASC API queried at the time of the edit.
+
+---
+
+## Outing invitations (`outing/`)
+
+Since 2.1 the apps can send an outing as `https://branicio.github.io/solshield-support/outing/#v=1&k=walk&s=…`.
+The whole plan is in the fragment, so nothing about it reaches a server, and there is nothing to store or delete.
+The parameters, their limits and the golden vectors belong to the iOS repo
+(`docs/superpowers/specs/2026-12-28-solshield-2.1-design.md`, `docs/product/2.1/invitation-vectors.json`); Swift,
+Kotlin and `invitation.js` must agree.
+
+- **The fragment is hostile input.** It reaches the page through `textContent` only, never `innerHTML`. A
+  Content-Security-Policy in the page allows only this origin and no inline script or style, so no `style=""`
+  attribute and no inline `<script>` will work there. The page makes no third-party request; it is `noindex` and
+  `no-referrer`.
+- **`invitation.js`** has no DOM: parser, canonical writer, app links and the calendar file (RFC 5545). It loads in
+  Node with `require()`, which is how the tests read it.
+- **`words.js` is generated** from the app's own strings (`docs/product/2.1/strings.json` and
+  `LocalizationManager.swift`). Change the app's string and generate it again; do not edit it. The only texts written
+  in the page itself are the footer links and the message for readers without JavaScript.
+- **Language.** `site.js` is not used here, because it switches language through the fragment. The order is: a language
+  the reader picked on this site (`solshield.lang`), the browser's languages, the sender's `l`. The switcher never
+  touches the fragment. Times use `Intl` in the reader's regional format.
+- **States:** open, ended (no calendar, no replies), and a link that cannot be read (store links only). Without
+  JavaScript, or when a script does not arrive, the page shows a short message in six languages.
+- **Open in SolShield** appears on phones and tablets only: `solshield://outing?…` on iPhone and iPad, an `intent://`
+  link that falls back to Google Play on Android. The parameters are passed on byte for byte.
+- `og.png` is drawn from the app's artwork. Chat previews never see the fragment, so its text and the Open Graph tags
+  say nothing about a particular plan.
 
 ---
 
@@ -427,9 +473,9 @@ doesn't belong in a static site's repo either.
 - **Describe only what the app does.** The app has no exposure-history
   feature: no model, no view, no strings. On 2026-10-30 the "Exposure
   history" feature card and every history claim (home FAQ, Privacy Policy,
-  Terms §2) were removed from all five languages. The feature grid now holds
-  eight cards, and `styles.css` lays it out 4 × 2 / 2 × 4 / 1 × 8, so a ninth
-  card would need those column counts revisited. The Privacy Policy's
+  Terms §2) were removed from all five languages. Since 2.1 the feature grid
+  holds eleven cards; the last one (languages) spans two columns, so `styles.css` fills
+  4 × 3 / 2 × 6 / 1 × 11. Another card would need that span revisited. The Privacy Policy's
   storage list matches what the iOS app keeps on the device:
   - settings in UserDefaults;
   - saved locations in SwiftData (`SavedLocation`, the only `@Model`);
