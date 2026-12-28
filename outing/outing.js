@@ -98,7 +98,8 @@
         var name = make({ hour: "numeric", timeZoneName: "short" }, zone).formatToParts(date)
           .filter(function (part) { return part.type === "timeZoneName"; }).map(function (part) { return part.value; })[0] || "";
         var offset = /([+\-\u2212])\s?([0-9]{1,2}(?::[0-9]{2})?)/.exec(name); // "GMT-8", "UTC−8" and "-8 GMT" are one thing
-        return offset ? "GMT" + (offset[1] === "+" ? "+" : "\u2212") + offset[2] : name;
+        if (!offset) return name;
+        return /^0+(:00)?$/.test(offset[2]) ? "GMT" : "GMT" + (offset[1] === "+" ? "+" : "\u2212") + offset[2];
       }
     };
   }
