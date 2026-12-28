@@ -1,0 +1,414 @@
+/* SolShield outing invitation. Its own small stylesheet: a reader comes here from a chat, on a phone, once.
+
+   The look is the app's 2.x look: deep teal, warm paper, gold, a serif for display. The serif is the reader's system
+   serif (New York on iPhone and iPad, as in the app; Georgia or the platform serif elsewhere); text is the site's Inter.
+   The first block and the dark block hold every colour as a hex token, so tools/support-site-verify/contrast.py can read
+   them. UV colours are the WHO bands of ../styles.css and of the app. */
+
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/Inter-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --bg: #F7F6F0;
+  --bg-alt: #ECEFE7;
+  --card: #FFFFFF;
+  --ink: #0A2B30;
+  --ink-soft: #48605F;
+  --accent: #0A5C59;
+  --warm-a: #FFF1D3;
+  --edge: #DDE2D8;
+
+  /* The sky is the same in light and dark. */
+  --sky-a: #124A4D;
+  --sky-b: #0A2B30;
+  --sky-ink: #FFF8E8;
+  --sky-soft: #C9DDD6;
+  --gold: #FFC766;
+  --gold-ink: #0A2B30;
+
+  --uv-low: #3EC46D;
+  --uv-moderate: #F4D03F;
+  --uv-high: #F5891F;
+  --uv-veryhigh: #E24B3A;
+  --uv-extreme: #9B59B6;
+  --uv-ink: #000000;
+
+  --ring: #0A5C59;
+  --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --serif: ui-serif, "New York", Georgia, "Noto Serif", serif;
+  --gutter: clamp(20px, 5.5vw, 32px);
+  --ease: cubic-bezier(.2, .7, .3, 1);
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0E1618;
+    --bg-alt: #1D2E31;
+    --card: #152225;
+    --ink: #F0F4EE;
+    --ink-soft: #A9BDBA;
+    --accent: #80DBC9;
+    --warm-a: #2B2614;
+    --edge: #26383B;
+    --ring: #80DBC9;
+  }
+}
+
+:root[data-level="low"] { --level: var(--uv-low); }
+:root[data-level="moderate"] { --level: var(--uv-moderate); }
+:root[data-level="high"] { --level: var(--uv-high); }
+:root[data-level="veryHigh"] { --level: var(--uv-veryhigh); }
+:root[data-level="extreme"] { --level: var(--uv-extreme); --uv-ink: #FFFFFF; }
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+/* One grid for the page. <main> adds no box of its own, so that the sky can lie behind both the bar and the plan
+   whatever height large text gives them. */
+body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  min-height: 100vh;
+  font-family: var(--sans);
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  overflow-wrap: break-word;
+}
+img, svg { display: block; }
+ul { list-style: none; }
+button, select { font: inherit; }
+a { color: var(--accent); }
+:focus-visible { outline: 3px solid var(--ring); outline-offset: 3px; border-radius: 6px; }
+.symbols { position: absolute; width: 0; height: 0; overflow: hidden; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.icon {
+  flex: none;
+  width: 1.5em;
+  height: 1.5em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.small { font-size: .875rem; color: var(--ink-soft); }
+
+/* ------------------------------------------------------------ the sky and what is written on it */
+
+.bar, .invite { --ring: #FFC766; color: var(--sky-ink); }
+
+.bar {
+  position: relative;
+  z-index: 2;
+  grid-area: 1 / 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 16px;
+  width: 100%;
+  max-width: 1016px;
+  margin-inline: auto;
+  padding: max(10px, env(safe-area-inset-top)) var(--gutter) 0;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-weight: 700;
+  letter-spacing: -.01em;
+  color: inherit;
+  text-decoration: none;
+}
+.mark { width: 28px; height: 20px; fill: none; stroke: var(--gold); stroke-width: 2; stroke-linecap: round; }
+.language select {
+  appearance: none;
+  -webkit-appearance: none;
+  min-height: 44px;
+  padding: 0 34px 0 16px;
+  font-size: 1rem; /* under 16px iPhone zooms the page when the list opens */
+  color: var(--sky-ink);
+  background: #0D363A;
+  border: 1px solid #6F938F;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.language { position: relative; }
+.language::after {
+  content: "";
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  margin-top: -6px;
+  border: solid var(--sky-ink);
+  border-width: 0 1.6px 1.6px 0;
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+.language:has(select[hidden])::after { display: none; }
+
+main { display: contents; }
+
+.sky {
+  position: relative;
+  grid-area: 1 / 1 / 3 / 2;
+  overflow: hidden;
+  background: linear-gradient(165deg, var(--sky-a), var(--sky-b) 78%);
+}
+.sun {
+  position: absolute;
+  /* The disc stays in the last 21 % of the width, clear of the headline (.invite keeps that column free). */
+  top: calc(146px - min(36vw, 150px));
+  right: calc(12px - min(36vw, 150px));
+  width: min(72vw, 300px);
+  height: min(72vw, 300px);
+}
+/* The horizon takes the colour of the forecast peak. It stays below the text. */
+:root[data-level] .sky::after {
+  content: "";
+  position: absolute;
+  inset: auto -10% -46px;
+  height: 92px;
+  background: radial-gradient(closest-side, var(--level), transparent);
+  opacity: .62;
+}
+:root[data-state="ended"] .sky { filter: saturate(.55); }
+
+.invite {
+  position: relative;
+  grid-area: 2 / 1;
+  padding: 36px var(--gutter) 74px;
+}
+
+h1 {
+  max-width: calc(100% - min(20vw, 96px));
+  font-family: var(--serif);
+  font-size: clamp(1.75rem, 9.3vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -.022em;
+  text-wrap: balance;
+}
+.hint { max-width: calc(100% - min(20vw, 96px)); margin-top: 16px; font-size: 1.0625rem; color: var(--sky-soft); }
+
+.activity { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .5em; max-width: calc(100% - min(20vw, 96px)); margin-top: 8px; font-family: var(--serif); font-size: clamp(1.6rem, 7.4vw, 2.3rem); font-style: italic; line-height: 1.2; color: var(--gold); }
+.length { font-family: var(--sans); font-size: 1rem; font-style: normal; white-space: nowrap; color: var(--sky-soft); }
+
+.when { margin-top: 26px; }
+.date { display: block; font-size: 1.125rem; font-weight: 600; }
+.time { font-family: var(--serif); font-variant-numeric: lining-nums; font-size: clamp(1.75rem, 10.2vw, 3.4rem); font-weight: 600; line-height: 1.15; letter-spacing: -.02em; }
+.zone { color: var(--sky-soft); white-space: nowrap; }
+#place:not(:empty) + .zone { margin-left: .3em; }
+
+.line { display: flex; gap: 10px; margin-top: 10px; font-size: 1.0625rem; }
+.line .icon { color: var(--gold); }
+.line > :last-child { min-width: 0; }
+
+.forecast {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 16px;
+  align-items: center;
+  margin-top: 22px;
+  padding-top: 20px;
+  border-top: 1px solid #3F6B6B;
+}
+.badge {
+  grid-area: 1 / 1 / 3 / 2;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  width: 4.25rem;
+  height: 4.25rem;
+  border-radius: 50%;
+  color: var(--uv-ink);
+  background: var(--level);
+  line-height: 1;
+}
+.badge span { font-size: .75rem; font-weight: 700; letter-spacing: .06em; }
+.badge b { font-size: 1.9rem; font-weight: 800; line-height: 1; letter-spacing: -.03em; }
+.label { grid-area: 1 / 2; align-self: end; font-size: .875rem; font-weight: 600; color: var(--gold); }
+.level { grid-area: 2 / 2; align-self: start; font-family: var(--serif); font-size: 1.625rem; font-weight: 600; line-height: 1.2; }
+.checked { grid-column: 1 / -1; margin-top: 12px; font-size: .875rem; color: var(--sky-soft); }
+.checked span { display: block; }
+
+/* ------------------------------------------------------------ the sheet */
+
+.sheet {
+  position: relative;
+  z-index: 1;
+  margin-top: -26px;
+  padding: 28px var(--gutter) 8px;
+  background: var(--bg);
+  border-radius: 26px 26px 0 0;
+}
+#group { display: grid; gap: 26px; }
+h2 { font-family: var(--serif); font-size: 1.3125rem; font-weight: 700; line-height: 1.25; letter-spacing: -.01em; }
+#group ul { margin-top: 10px; background: var(--card); border: 1px solid var(--edge); border-radius: 18px; }
+#group li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  min-height: 56px;
+  padding: 10px 12px 10px 16px;
+}
+#group li + li { border-top: 1px solid var(--edge); }
+#group li .icon { color: var(--accent); }
+.name { flex: 1 1 7rem; min-width: 0; font-weight: 500; }
+.reply {
+  margin-left: auto;
+  min-height: 44px;
+  padding: 6px 18px;
+  font-size: .9375rem;
+  font-weight: 650;
+  color: var(--accent);
+  background: var(--bg-alt);
+  border: 1.5px solid var(--accent);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color .2s var(--ease), color .2s var(--ease);
+}
+@media (hover: hover) { .reply:hover { color: var(--card); background: var(--accent); } }
+#reply-hint { margin-top: 10px; }
+#status:not(:empty) { margin-top: 12px; }
+#status .small { font-weight: 600; color: var(--ink); }
+.bubble {
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 8px;
+  padding: 9px 15px;
+  color: var(--gold-ink);
+  background: var(--gold);
+  border-radius: 18px 18px 18px 5px;
+  -webkit-user-select: all;
+  user-select: all;
+}
+
+.actions { display: grid; gap: 12px; margin-top: 30px; }
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 10px 20px;
+  font-size: 1.0625rem;
+  font-weight: 650;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+  border: 0;
+  border-radius: 18px;
+  cursor: pointer;
+  transition: filter .2s var(--ease), transform .2s var(--ease);
+}
+.button:hover { filter: brightness(1.06); }
+.button:active { transform: scale(.985); }
+.gold { color: var(--gold-ink); background: var(--gold); }
+.teal { color: var(--sky-ink); background: var(--sky-a); }
+
+.get { margin-top: 30px; padding: 22px 16px 16px; text-align: center; background: var(--warm-a); border-radius: 22px; }
+.get p { max-width: 24em; margin-inline: auto; font-weight: 550; text-wrap: balance; }
+.badges { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 10px; margin-top: 12px; }
+.badges a { border-radius: 10px; }
+/* Store artwork is sized here and never edited: see "Vendored store badges" in README.md. */
+.badges .as { width: 126px; height: auto; }
+.badges .gp { width: auto; height: 62px; }
+:root[data-device="android"] #google-play { order: -1; }
+
+.notes { padding: 22px var(--gutter) 0; }
+.notes p { padding: 12px 0; font-size: .9375rem; color: var(--ink-soft); }
+.notes p + p { border-top: 1px solid var(--edge); }
+.notes .copy { font-weight: 600; color: var(--ink); }
+
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 22px;
+  max-width: 1016px;
+  margin: 20px auto 0;
+  padding: 0 var(--gutter) max(24px, env(safe-area-inset-bottom));
+  font-size: .875rem;
+}
+footer a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink-soft); }
+
+/* ------------------------------------------------------------ an invitation that cannot be shown, and no JavaScript */
+
+/* Nothing to say below the text, so the sky stands taller. */
+:root:not([data-state="open"], [data-state="ended"]) .invite { min-height: 24rem; }
+:root:not([data-state="open"], [data-state="ended"]) .get { margin-top: 6px; }
+:root[data-state="bad"] h1 { font-size: clamp(1.6rem, 8.2vw, 3.2rem); }
+:root[data-state="failed"] :is(#headline, #plan, #group, #actions, #notes) { display: none; }
+
+#fallback { display: grid; gap: 14px; max-width: 34em; padding-right: 72px; animation: arrive 0s 2s both; }
+@keyframes arrive { from { visibility: hidden; } to { visibility: visible; } }
+:root[data-state="failed"] #fallback { animation: none; }
+@media (scripting: none) { #fallback { animation: none; } }
+
+/* Very large text or a very narrow window (200 % zoom on a phone is about 12em). */
+@media (max-width: 18em) {
+  h1 { hyphens: auto; -webkit-hyphens: auto; }
+  .name { flex-basis: 4rem; }
+}
+
+/* ------------------------------------------------------------ a wide window: the plan on the sky, the sheet beside it */
+
+@media (min-width: 900px) {
+  body {
+    grid-template-columns: 1fr minmax(0, 560px) minmax(0, 456px) 1fr;
+    grid-template-rows: auto auto 1fr auto;
+    align-content: stretch;
+  }
+  .bar { grid-area: 1 / 2 / 2 / 4; }
+  .sky { grid-area: 1 / 1 / 3 / -1; }
+  .invite { grid-area: 2 / 2; min-height: 32rem; padding: 60px 56px 84px var(--gutter); }
+  .sheet {
+    grid-area: 2 / 3 / 4 / 4;
+    align-self: start;
+    margin: 48px var(--gutter) 0 0;
+    padding: 30px 28px 28px;
+    border-radius: 26px;
+    box-shadow: 0 22px 50px -30px #04171A;
+  }
+  /* The sun sets behind the sheet. */
+  .sun { top: -4px; right: auto; left: calc(50% - 134px); width: 400px; height: 400px; }
+  .notes { grid-area: 3 / 2; padding: 26px 56px 0 var(--gutter); }
+  footer { grid-area: 4 / 2 / 5 / 4; margin-top: 44px; margin-inline: 0; justify-content: flex-start; }
+  .activity, h1 { max-width: 25rem; }
+  h1 { font-size: 3.5rem; }
+  .hint { max-width: 25rem; }
+  /* Without a plan the sheet is only the store card, and the sky fills the window. */
+  :root:not([data-state="open"], [data-state="ended"]) .invite { min-height: max(26rem, 100vh - 162px); }
+  :root:not([data-state="open"], [data-state="ended"]) .sheet { background: var(--warm-a); }
+  :root:not([data-state="open"], [data-state="ended"]) .get { margin: 0; padding: 0; }
+}
+@media (min-width: 900px) and (prefers-color-scheme: dark) { .sheet { border: 1px solid var(--edge); } }
+
+/* ------------------------------------------------------------ motion: the sun rises once */
+
+@media (prefers-reduced-motion: no-preference) {
+  .sun { animation: rise 1.1s var(--ease) both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(44px); } to { opacity: 1; transform: none; } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .button, .reply { transition: none; }
+}
+
+@media (forced-colors: active) {
+  .badge { border: 2px solid; forced-color-adjust: none; }
+}

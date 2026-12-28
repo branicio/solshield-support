@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- The plan arrives in the fragment, which anyone can write. Everything this page may load comes from this
+       origin: no inline script or style, no connection, no frame, no form. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex">
+  <meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0F3F43">
+  <title>SolShield outing invitation</title>
+  <meta name="description" content="Open the link to see the plan: the time, the place, the UV forecast and what to bring.">
+  <!-- Chat previews never see the fragment, so these say nothing about the plan itself. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SolShield">
+  <meta property="og:title" content="SolShield outing invitation">
+  <meta property="og:description" content="Open the link to see the plan: the time, the place, the UV forecast and what to bring.">
+  <meta property="og:url" content="https://branicio.github.io/solshield-support/outing/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://branicio.github.io/solshield-support/outing/og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A golden sun on a curve in the colours of the UV index, over deep teal.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="icon.png">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="stylesheet" href="outing.css">
+  <script src="invitation.js" defer></script>
+  <script src="words.js" defer></script>
+  <script src="outing.js" defer></script>
+</head>
+<body>
+
+<svg class="symbols" aria-hidden="true" focusable="false">
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21.2c4.4-4.6 6.6-8.1 6.6-11A6.6 6.6 0 0 0 5.4 10.2c0 2.9 2.2 6.4 6.6 11z"/><circle cx="12" cy="10.2" r="2.4"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><path d="M12 7.2V12l3.2 2"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.6" y="5" width="16.8" height="15.4" rx="3"/><path d="M3.6 10h16.8M8.2 3v3.6M15.8 3v3.6M12 12.6v5M9.5 15.1h5"/></symbol>
+  <symbol id="i-open" viewBox="0 0 24 24"><path d="M8 16 16.6 7.4M9.4 7h7.6v7.6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m6 12.6 4 4 8-9"/></symbol>
+  <symbol id="i-sunscreen" viewBox="0 0 24 24"><path d="M10 7.4V3.6h4v3.8M8 11.2l1.6-3.8h4.8l1.6 3.8v7.2a2.2 2.2 0 0 1-2.2 2.2h-3.6A2.2 2.2 0 0 1 8 18.4z"/><circle cx="12" cy="15" r="1.7"/></symbol>
+  <symbol id="i-water" viewBox="0 0 24 24"><path d="M12 3.4c3.5 4.2 5.6 7.3 5.6 10.6a5.6 5.6 0 0 1-11.2 0C6.4 10.7 8.5 7.6 12 3.4z"/><path d="M14.8 14.2a2.8 2.8 0 0 1-2.4 2.7"/></symbol>
+  <symbol id="i-shade" viewBox="0 0 24 24"><path d="M3.4 12.4a8.6 8.6 0 0 1 17.2 0zM12 3.8V2.6M12 12.4v6.4a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="i-hat" viewBox="0 0 24 24"><path d="M7 14.6 8.2 8c.3-1.7 1.7-2.6 3.8-2.6s3.5.9 3.8 2.6l1.2 6.6"/><path d="M7.6 11.6c1.2.7 2.7 1 4.4 1s3.2-.3 4.4-1"/><path d="M2.4 14.8c2.2 2.4 5.6 3.6 9.6 3.6s7.4-1.2 9.6-3.6"/></symbol>
+  <symbol id="i-glasses" viewBox="0 0 24 24"><path d="M2.4 8.8h19.2M4 8.8v2.8a3.5 3.5 0 0 0 7 0V8.8M13 8.8v2.8a3.5 3.5 0 0 0 7 0V8.8"/></symbol>
+</svg>
+
+<header class="bar">
+  <a class="brand" href="../index.html" data-page><svg class="mark" viewBox="0 0 28 20" aria-hidden="true"><path d="M5.5 15a8.5 8.5 0 0 1 17 0M1.5 15h25"/></svg>SolShield</a>
+  <div class="language">
+    <label class="sr-only" for="language" data-word="language">Language</label>
+    <select id="language" hidden>
+      <option value="en" lang="en">English</option>
+      <option value="pt" lang="pt-BR">Português</option>
+      <option value="es" lang="es-ES">Español</option>
+      <option value="fr" lang="fr-FR">Français</option>
+      <option value="it" lang="it-IT">Italiano</option>
+      <option value="de" lang="de-DE">Deutsch</option>
+    </select>
+  </div>
+</header>
+
+<main>
+
+  <!-- The sun of the app's Today card. Decoration: it shows no forecast. -->
+  <div class="sky" aria-hidden="true">
+    <svg class="sun" viewBox="0 0 400 400">
+      <defs>
+        <linearGradient id="sun-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC766"/><stop offset="1" stop-color="#F28A4A"/></linearGradient>
+        <clipPath id="sun-disc"><circle cx="200" cy="200" r="92"/></clipPath>
+      </defs>
+      <g fill="none" stroke="#FFFFFF" stroke-opacity=".13"><circle cx="200" cy="200" r="106"/><circle cx="200" cy="200" r="120"/><circle cx="200" cy="200" r="134"/><circle cx="200" cy="200" r="148"/><circle cx="200" cy="200" r="162"/><circle cx="200" cy="200" r="176"/><circle cx="200" cy="200" r="190"/></g>
+      <circle cx="200" cy="200" r="92" fill="url(#sun-fill)"/>
+      <g clip-path="url(#sun-disc)" stroke="#124A4D" stroke-opacity=".75"><path stroke-width="1.2" d="M100 204h200"/><path stroke-width="1.7" d="M100 215.5h200"/><path stroke-width="2.2" d="M100 227h200"/><path stroke-width="2.7" d="M100 238.5h200"/><path stroke-width="3.2" d="M100 250h200"/><path stroke-width="3.7" d="M100 261.5h200"/><path stroke-width="4.2" d="M100 273h200"/><path stroke-width="4.7" d="M100 284.5h200"/></g>
+    </svg>
+  </div>
+
+  <div class="invite">
+
+    <!-- What a reader without JavaScript sees. When JavaScript is on, outing.js removes it; if the script never
+         arrives, outing.css brings it in after two seconds, so the page is never empty. -->
+    <div id="fallback">
+      <section data-lang="en" lang="en" aria-label="English"><p>Turn on JavaScript to see this invitation, or open the link in another browser.</p></section>
+      <section data-lang="pt" lang="pt-BR" aria-label="Português"><p>Ative o JavaScript para ver este convite ou abra o link em outro navegador.</p></section>
+      <section data-lang="es" lang="es-ES" aria-label="Español"><p>Active JavaScript para ver esta invitación o abra el enlace en otro navegador.</p></section>
+      <section data-lang="fr" lang="fr-FR" aria-label="Français"><p>Activez JavaScript pour voir cette invitation ou ouvrez le lien dans un autre navigateur.</p></section>
+      <section data-lang="it" lang="it-IT" aria-label="Italiano"><p>Attiva JavaScript per vedere questo invito o apri il link in un altro browser.</p></section>
+      <section data-lang="de" lang="de-DE" aria-label="Deutsch"><p>Aktiviere JavaScript, um diese Einladung zu sehen, oder öffne den Link in einem anderen Browser.</p></section>
+    </div>
+
+    <div id="headline" hidden>
+      <h1 id="title"></h1>
+      <p id="hint" class="hint"></p>
+    </div>
+
+    <div id="plan" hidden>
+      <p class="activity"><span id="activity"></span> <span id="length" class="length"></span></p>
+      <p class="when"><time id="when"><span id="date" class="date"></span> <span id="time" class="time"></span></time></p>
+      <p class="line" id="place-line"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span><bdi id="place"></bdi> <span id="zone" class="zone"></span></span></p>
+      <p class="line" id="yours-line"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><span id="yours"></span></p>
+      <div id="forecast" class="forecast">
+        <p class="label" data-word="outingPeak"></p>
+        <p class="badge"><span>UV</span> <b id="peak"></b></p>
+        <p id="level" class="level"></p>
+        <p class="checked"><span id="checked"></span> <span id="source"></span></p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="sheet">
+
+    <div id="group" hidden>
+      <section id="bring-group" aria-labelledby="bring-title">
+        <h2 id="bring-title" data-word="inviteBringing"></h2>
+        <ul id="bring"></ul>
+      </section>
+      <section id="need-group" aria-labelledby="need-title">
+        <h2 id="need-title" data-word="inviteNeeded"></h2>
+        <ul id="need"></ul>
+        <p id="reply-hint" class="small" data-word="inviteReplyHint"></p>
+        <div id="status" role="status" aria-live="polite"></div>
+      </section>
+      <section aria-labelledby="own-title">
+        <h2 id="own-title" data-word="inviteOwn"></h2>
+        <ul id="own"></ul>
+      </section>
+    </div>
+
+    <div id="actions" class="actions" hidden>
+      <button type="button" id="calendar" class="button gold"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg><span data-word="pageCalendar"></span></button>
+      <a id="open" class="button teal" hidden><svg class="icon" aria-hidden="true"><use href="#i-open"/></svg><span data-word="pageOpen"></span></a>
+    </div>
+
+    <div class="get">
+      <p data-word="pageGet">Plan your own outing with SolShield. It’s free for today.</p>
+      <div class="badges">
+        <a id="app-store" href="https://apps.apple.com/app/id6757956272" rel="noreferrer"><img class="as" src="../badges/app-store-en-us.svg" alt="Download on the App Store" width="150" height="50"></a>
+        <a id="google-play" href="https://play.google.com/store/apps/details?id=com.solshield.app" rel="noreferrer"><img class="gp" src="../badges/google-play-en-us.png" alt="Google Play" width="165" height="64"></a>
+      </div>
+    </div>
+
+  </div>
+
+  <div id="notes" class="notes" hidden>
+    <p class="copy" data-word="inviteCopy"></p>
+    <p data-word="pageEstimate"></p>
+    <p data-word="pagePrivacy"></p>
+  </div>
+
+</main>
+
+<footer>
+  <a href="../privacy.html" data-page data-i18n-en="Privacy Policy" data-i18n-pt="Política de Privacidade" data-i18n-es="Política de Privacidad" data-i18n-fr="Politique de confidentialité" data-i18n-it="Informativa sulla privacy" data-i18n-de="Datenschutzerklärung">Privacy Policy</a>
+  <a href="../terms.html" data-page data-i18n-en="Terms of Use" data-i18n-pt="Termos de Uso" data-i18n-es="Términos de Uso" data-i18n-fr="Conditions d’utilisation" data-i18n-it="Condizioni d’uso" data-i18n-de="Nutzungsbedingungen">Terms of Use</a>
+  <a href="../impressum.html" data-page data-i18n-en="Legal notice" data-i18n-pt="Aviso legal" data-i18n-es="Aviso legal" data-i18n-fr="Mentions légales" data-i18n-it="Note legali" data-i18n-de="Impressum">Legal notice</a>
+</footer>
+
+</body>
+</html>
