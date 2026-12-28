@@ -77,7 +77,10 @@
 
     var checked = integer(values.c);
     var peak = integer(values.u);
-    if (peak === null || peak > 20 || checked === null) peak = null;
+    // A forecast reaches a week ahead: it was checked at most ten days before the outing, and not in the future.
+    if (peak === null || peak > 20 || checked === null || checked < start - 10 * 86400 || checked > now + 3600) {
+      peak = checked = null;
+    }
     var bring = codes(values.b);
 
     return {
