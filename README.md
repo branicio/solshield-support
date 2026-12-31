@@ -2,7 +2,7 @@
 
 Version 2.0 adds free daily UV planning, native outing sharing and optional Premium forecasts and timer. The home page links both stores in six languages. The Terms and Privacy Policy dated December 1, 2026 cover the new model. The iOS and Android apps reference the same Terms effective date.
 
-Version 2.1 (December 28, 2026) adds outing invitations: the apps send a link to `outing/`, a static page that shows the plan the link carries. See "Outing invitations" below. The monthly price for new subscribers changes with the same release; see "Where prices appear".
+Version 2.1 (December 28, 2026) adds outing invitations: the apps send a link to `outing/`, a static page that shows the plan the link carries. See "Outing invitations" below.
 
 
 Static support and legal site for **SolShield**, the UV monitoring app for iOS and Android.
@@ -302,34 +302,16 @@ script.
 
 ---
 
-## Where prices appear
+## Prices: none on this site
 
-The section Pew Pal's README does not have. SolShield's prices appear in
-exactly these twelve places (two per language):
+No page states an amount since December 30, 2026. The price differs by country
+(four tiers, on both stores), so the FAQ ("What does SolShield cost?") and the
+Terms ("Plans and prices") say that the App Store and Google Play show the
+price for the reader's country before the purchase. **Do not add amounts back**,
+in any language. The only sums left on the site are the liability cap in the
+Terms (US$100).
 
-| File | Languages | Location |
-|---|---|---|
-| `index.html` | en / pt / es / fr / it / de | FAQ item 1 — "What does SolShield cost?" |
-| `terms.html` | en / pt / es / fr / it / de | Subscription section — "Plans and prices" ("Formules et prix" / "Piani e prezzi" / "Abos und Preise") |
-
-Current values, **for new subscribers from the 2.1 release on December 28, 2026; earlier
-subscribers keep their price** (USA territory):
-
-| Plan | ASC subscription | Price | Before 2.1 |
-|---|---|---|---|
-| Annual | `6757970517` | **$9.99/year** | $9.99 since 2026-05-09 |
-| Monthly | `6758952296` | **$4.99/month** | $0.99 |
-
-Both have a one-week `FREE_TRIAL` introductory offer. The new monthly price comes from the 2.1
-design in the iOS repo (`docs/superpowers/specs/2026-12-28-solshield-2.1-design.md`); the last reading
-through the App Store Connect API recorded here is of 2026-11-03, before the change. $9.99 a year is
-83 % less than twelve months at $4.99 ($59.88). The site states no saving, so none has to be kept in step.
-
-The values on the pages are **$9.99/year** and **$4.99/month**, both with a **7-day free trial**. Every one
-of the twelve locations above must state exactly these numbers, in USD, in
-every language — written `$9.99` / `$4.99` with a decimal point in all six
-(German too: never "9,99 $"), exactly as the Portuguese and Spanish sections
-always have, so a grep for the amount finds every copy.
+The price tables are kept outside this repository.
 
 The plan names in the Terms are the App Store purchase-sheet names (ASC
 subscription localizations): "SolShield Premium" for the annual plan in
@@ -337,22 +319,7 @@ every language, and "SolShield Premium (Monthly)" / "(Mensal)" /
 "(Mensual)" / "(Mensuel)" / "(Mensile)" / "(Monatlich)" for the monthly
 one. The French and Italian names were written for 1.2.0, the German one
 (from the German glossary) for 1.3.0; check them against the fr-FR, it and
-de-DE subscription localizations in ASC whenever those change. The German
-copies, added 2026-11-03, repeat the amounts above unchanged.
-
-**Android prices are not quoted anywhere on the site** (since the 1.4.0 Terms, 2026-11-09): Google
-Play shows them before purchase. The 2.1 design sets the same U.S. amounts there for new subscribers
-($4.99 a month, $9.99 a year); before it they differed from the App Store's (read 2026-11-09: annual $4.99
-with a 7-day trial, monthly $0.99 with no trial). The Terms say so in words; only the iPhone/iPad prices
-above are quoted.
-
-**Prices must be re-verified via the ASC API before every release — never
-trusted from in-repo strings, and never trusted from any single source.**
-This is not a hypothetical: in July 2026 three sources disagreed and none of
-them was right — the live Terms of Use said **$2.99**, the App Store
-description said **$4.99**, and the real, ASC-configured price was **$9.99**.
-Three sources, three numbers, none correct. The only source of truth is the
-ASC API queried at the time of the edit.
+de-DE subscription localizations in ASC whenever those change.
 
 ---
 
@@ -451,7 +418,7 @@ doesn't belong in a static site's repo either.
   — not the informal *tú*.
 - **French is fr-FR, using *vous*** throughout. French typography: a
   no-break space (`&nbsp;`) before `:` `;` `?` `!` and inside « », decimal
-  commas in the formula (`1,5`, `10,5`); prices stay `$9.99` as above.
+  commas in the formula (`1,5`, `10,5`).
 - **Italian is it-IT, using *tu* on every page** — the home page and FAQ
   (the app's own Italian register) and the two legal pages alike, as Apple
   Italia's own legal pages do, so a reader never changes register between
@@ -462,8 +429,7 @@ doesn't belong in a static site's repo either.
   (`docs/superpowers/plans/2026-11-03-german-glossary.md`): ß, quotation
   marks „…“, a no-break space (`&nbsp;`) between a number and its unit
   (`7&nbsp;Tage`, `24&nbsp;Stunden`, `200&nbsp;J/m²`), decimal commas in the
-  formula (`1,5`, `10,5`) and the spaced en dash – as the sentence dash;
-  prices stay `$9.99` as above.
+  formula (`1,5`, `10,5`) and the spaced en dash – as the sentence dash.
 - The WHO bands and glossary are shared with the app's French, Italian and
   German strings: Faible / Modéré / Élevé / Très élevé / Extrême, Basso /
   Moderato / Alto / Molto alto / Estremo and Niedrig / Mittel / Hoch /
